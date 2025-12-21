@@ -12,6 +12,11 @@ Source0:	http://prdownloads.sourceforge.net/zapping/%name-%version.tar.bz2
 Patch0:		zvbi-0.2.31-linkage_fix.diff
 Patch1:		zvbi-automake-1.13.patch
 Patch2:		zvbi-0.2.7-fix-build.patch
+BuildRequires:	autoconf
+BuildRequires:	automake
+BuildRequires:	libtool-base
+BuildRequires:	slibtool
+BuildRequires:	make
 BuildRequires:	pkgconfig(x11)
 BuildRequires:	gtk-doc
 BuildRequires:	pkgconfig(libpng)
