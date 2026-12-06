@@ -61,9 +61,9 @@ will use the zvbi library (aka libzvbi)
 
 %prep
 %setup -q
-%patch0 -p1 -b .linkage_fix
-%patch2 -p0 -b .build
-%patch1 -p1 -b .am113~
+%patch 0 -p1 -b .linkage_fix
+%patch 2 -p0 -b .build
+%patch 1 -p1 -b .am113~
 
 %build
 autoreconf -fi
