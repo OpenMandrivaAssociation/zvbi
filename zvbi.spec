@@ -74,8 +74,9 @@ find %{buildroot} -name '*.la' -delete
 %files -f %{name}.lang
 %defattr(644,root,root,755)
 %doc COPYING.md
+# sbindir and bindir are both /usr/bin. Listing both globs fails with
+# "File listed twice".
 %attr(755,root,root) %{_bindir}/*
-%attr(755,root,root) %{_sbindir}/*
 %{_mandir}/man1/*
 
 
