@@ -1,4 +1,5 @@
 removed_sources:
   zvbi-0.2.33.tar.bz2: 0e32cb71357dc629305dd15027bc76533fcb69a3
-sources:
   zvbi-0.2.35.tar.bz2: b0fc8d596c90d603e883e6b195318c6b276a3eb4
+sources:
+  zvbi-0.2.47.tar.gz: 4edd1a97c73a272b836187ab47aa9e42bb19ab7f

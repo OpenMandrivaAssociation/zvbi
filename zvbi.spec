@@ -2,25 +2,20 @@
 %define develname %mklibname %{name} -d
 
 Name:		zvbi
-Version:	0.2.35
-Release:	8
+Version:	0.2.47
+Release:	1
 Summary:	Raw VBI, Teletext and Closed Caption decoding library
-License:	GPL
+License:	GPL-2.0-or-later AND LGPL-2.1-or-later
 Group:		Video
-Url:		https://zapping.sourceforge.net/
-Source0:	http://prdownloads.sourceforge.net/zapping/%name-%version.tar.bz2
-Patch0:		zvbi-0.2.31-linkage_fix.diff
-Patch1:		zvbi-automake-1.13.patch
-Patch2:		zvbi-0.2.7-fix-build.patch
+Url:		https://github.com/zapping-vbi/zvbi
+Source0:	https://github.com/zapping-vbi/zvbi/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	pkgconfig(x11)
-BuildRequires:	gtk-doc
 BuildRequires:	pkgconfig(libpng)
-BuildRequires:	doxygen
 BuildRequires:	gettext-devel
 Requires:	gettext >= 0.10.36
 
@@ -51,8 +46,8 @@ and Zapzilla Teletext browser.
 %package -n %{develname}
 Summary:	Header files for developing apps which will use libzvbi
 Group:		Development/C
-Requires:	%{libname} = %{version}
-Provides:	lib%{name}-devel = %{version}-%{release}
+Requires:	%{libname} = %{EVRD}
+Provides:	lib%{name}-devel = %{EVRD}
 Provides:	%{name}-devel
 
 %description -n %{develname}
@@ -60,36 +55,37 @@ Header files and static library of bzip2 functions, for developing apps which
 will use the zvbi library (aka libzvbi)
 
 %prep
-%setup -q
-%patch 0 -p1 -b .linkage_fix
-%patch 2 -p0 -b .build
-%patch 1 -p1 -b .am113~
+%autosetup -p1
 
 %build
 autoreconf -fi
-%configure
-%make_build
+%configure \
+	--disable-static \
+	--disable-tests \
+	--disable-examples \
+	--without-doxygen
 
 %install
 %make_install
 %find_lang %{name}
-find %{buildroot} -name *.a | xargs rm -f
+find %{buildroot} -name '*.a' -delete
+find %{buildroot} -name '*.la' -delete
 
 %files -f %{name}.lang
 %defattr(644,root,root,755)
-%doc COPYING
+%doc COPYING.md
 %attr(755,root,root) %{_bindir}/*
 %attr(755,root,root) %{_sbindir}/*
 %{_mandir}/man1/*
 
 
 %files -n %{libname}
-%doc AUTHORS COPYING NEWS README
+%doc AUTHORS COPYING.md NEWS README.md
 %{_libdir}/libzvbi*.so.*
 
 %files -n %{develname}
 %defattr(644,root,root,755)
-%doc BUGS ChangeLog COPYING TODO doc/html
+%doc BUGS ChangeLog TODO COPYING.md README.md
 %{_libdir}/lib*.so
 %{_libdir}/pkgconfig/*
 %{_includedir}/libzvbi.h
